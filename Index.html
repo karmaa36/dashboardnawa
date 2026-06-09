@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<base target="_top">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#111214;--surface:#1a1c20;--card:#22252b;--card2:#2a2d35;
+  --border:#2e3138;--border2:#383c46;
+  --accent:#7c6af7;--accent2:#9d8fff;--accent-dim:#7c6af720;
+  --text:#e8eaf0;--text2:#a8adb8;--text3:#6b7080;
+  --green:#22c55e;--yellow:#f59e0b;--blue:#3b82f6;--red:#ef4444;
+  --r:12px;--r2:7px;
+}
+html,body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--text);font-size:14px;min-height:100vh}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;border:none;background:none;font-family:'Cairo',sans-serif;color:inherit}
+input,select{font-family:'Cairo',sans-serif;color:inherit}
+::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-thumb{background:var(--border2);border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding:22px 20px 80px}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo-mark{width:42px;height:42px;border-radius:11px;background:linear-gradient(135deg,var(--accent),#a855f7);display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;font-size:16px;flex-shrink:0;box-shadow:0 6px 20px #7c6af755}
+.h-title{font-size:21px;font-weight:800}.h-sub{font-size:11px;color:var(--text3);font-family:'Space Mono',monospace;letter-spacing:.5px;margin-top:1px}
+.spacer{flex:1}
+.who{font-size:11px;color:var(--text3);text-align:left}
+.who b{color:var(--accent2)}
+.badge-edit{display:inline-block;background:#22c55e1f;color:var(--green);font-size:10px;font-weight:700;padding:2px 9px;border-radius:20px;margin-top:3px}
+.badge-view{display:inline-block;background:#6b70801f;color:var(--text3);font-size:10px;font-weight:700;padding:2px 9px;border-radius:20px;margin-top:3px}
+.search{position:relative}
+.search input{background:var(--card);border:1px solid var(--border);border-radius:30px;padding:9px 16px 9px 40px;font-size:13px;width:220px;outline:none;transition:.2s}
+.search input:focus{border-color:var(--accent);width:270px}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--text3)}
+.lead{color:var(--text2);font-size:13px;margin:14px 2px 18px;line-height:1.7}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:11px 16px;display:flex;align-items:center;gap:11px}
+.stat .n{font-size:20px;font-weight:900;font-family:'Space Mono',monospace}.stat .l{font-size:11px;color:var(--text3)}
+.sec-label{font-size:11px;font-weight:700;color:var(--text3);letter-spacing:1.5px;text-transform:uppercase;margin:22px 4px 10px}
+.glob{display:flex;gap:10px;flex-wrap:wrap}
+.glob a{display:flex;align-items:center;gap:9px;background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:11px 15px;font-size:13px;font-weight:600;transition:.2s;flex:1;min-width:200px}
+.glob a:hover{border-color:var(--accent);transform:translateY(-2px);background:var(--card2)}
+.glob .ic{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.glob .sub{font-size:10px;color:var(--text3);font-weight:400;margin-top:1px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+.course{background:var(--card);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;transition:.2s;height:fit-content}
+.course:hover{border-color:var(--border2)}
+.c-head{display:flex;align-items:center;gap:12px;padding:15px 16px;cursor:pointer;position:relative}
+.c-stripe{position:absolute;top:0;right:0;width:4px;height:100%}
+.c-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.c-meta{flex:1;min-width:0}
+.c-name{font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c-en{font-size:10px;color:var(--text3);font-family:'Space Mono',monospace;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c-count{background:var(--card2);color:var(--text2);font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px;font-family:'Space Mono',monospace;flex-shrink:0}
+.c-chev{color:var(--text3);transition:transform .25s;flex-shrink:0}.course.open .c-chev{transform:rotate(180deg)}.c-chev svg{width:16px;height:16px;display:block}
+.c-body{display:none;border-top:1px solid var(--border);padding:6px 14px 14px}
+.course.open .c-body{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.land-btn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;background:var(--accent-dim);color:var(--accent2);border:1px solid #7c6af733;padding:9px;border-radius:var(--r2);font-size:12px;font-weight:700;margin:10px 0 4px;transition:.2s}
+.land-btn:hover{background:var(--accent);color:#fff}
+.land-none{font-size:11px;color:var(--text3);text-align:center;padding:8px;font-style:italic}
+.grp{margin-top:12px}
+.grp-h{display:flex;align-items:center;gap:7px;font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--text3);margin-bottom:6px}
+.grp-h .dot{width:7px;height:7px;border-radius:2px}
+.link{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:var(--r2);background:var(--surface);border:1px solid var(--border);margin-bottom:5px;transition:.15s}
+.link:hover{border-color:var(--border2);background:var(--card2)}
+.link .lt{flex:1;font-size:12.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.link .open-ic{width:14px;height:14px;color:var(--text3);flex-shrink:0}.link:hover .open-ic{color:var(--accent2)}
+.link .del{opacity:0;color:var(--text3);font-size:15px;padding:0 2px;transition:.15s;flex-shrink:0;line-height:1}
+.link:hover .del{opacity:1}.link .del:hover{color:var(--red)}
+.add-row{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.add-row select,.add-row input{background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);padding:7px 9px;font-size:11.5px;outline:none}
+.add-row select{width:92px}.add-row .ti{flex:1;min-width:90px}.add-row .ui{flex:1.4;min-width:110px}
+.add-row select:focus,.add-row input:focus{border-color:var(--accent)}
+.add-btn{background:var(--accent);color:#fff;padding:7px 12px;border-radius:var(--r2);font-size:12px;font-weight:700;transition:.2s}
+.add-btn:hover{background:var(--accent2)}
+.status{font-size:9px;font-weight:700;padding:2px 8px;border-radius:20px;letter-spacing:.4px}
+.st-live{background:#22c55e1f;color:var(--green)}.st-soon{background:#f59e0b1f;color:var(--yellow)}.st-paused{background:#6b70801f;color:var(--text3)}
+.foot{margin-top:30px;color:var(--text3);font-size:11px;text-align:center;line-height:1.8}
+.loading{text-align:center;color:var(--text3);padding:60px 0;font-size:14px}
+.spin{width:26px;height:26px;border:3px solid var(--border2);border-top-color:var(--accent);border-radius:50%;animation:sp 1s linear infinite;margin:0 auto 14px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--card2);border:1px solid var(--border2);border-radius:9px;padding:10px 20px;font-size:12.5px;font-weight:600;box-shadow:0 10px 36px #0009;opacity:0;transition:.3s;z-index:50;pointer-events:none}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="logo-mark">نوا</div>
+    <div><div class="h-title">مركز ملفات الكورسات</div><div class="h-sub">COURSE ASSET HUB</div></div>
+    <div class="spacer"></div>
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input id="q" type="text" placeholder="دوّري على كورس أو ملف..." oninput="render()">
+    </div>
+    <div class="who" id="who"></div>
+  </div>
+  <div class="lead">كل كورس جنبه كل ملفاته — اللاند، البريف، الكوبي، الخطة، الإيميلات، وسكربت المبيعات. اضغطي على الكورس يفتح، واضغطي على أي ملف يفتح على طول. الإضافات بتتحفظ مركزياً والكل بيشوفها.</div>
+  <div class="stats" id="stats"></div>
+  <div class="sec-label">موارد عامة — تتبع وتصاميم</div>
+  <div class="glob" id="glob"></div>
+  <div class="sec-label">الكورسات</div>
+  <div id="grid"><div class="loading"><div class="spin"></div>بحمّل الملفات...</div></div>
+  <div class="foot">البيانات محفوظة في Google Sheet — مين يشوف ومين يضيف بيتحدّد بأمرك من إعدادات المشاركة.</div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const CATS={land:{l:'اللاند',c:'#7c6af7'},brief:{l:'بريف',c:'#3b82f6'},plan:{l:'خطة / استهداف',c:'#9d8fff'},copy:{l:'كوبي الإعلانات',c:'#f59e0b'},email:{l:'إيميلات',c:'#ec4899'},sales:{l:'سكربت مبيعات',c:'#22c55e'},design:{l:'تصاميم',c:'#06b6d4'},utm:{l:'لينكات UTM',c:'#a855f7'},track:{l:'تتبع',c:'#f97316'},other:{l:'أخرى',c:'#6b7080'}};
+const CAT_ORDER=['brief','plan','copy','email','sales','design','utm','track','other'];
+const STATUS={live:['st-live','نشط'],soon:['st-soon','قريباً'],paused:['st-paused','متوقّف']};
+const esc=s=>(''+(s==null?'':s)).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const openSVG='<svg class="open-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>';
+
+let DATA={canEdit:false,user:'',courses:[],links:[],global:[]};
+const openSet=new Set();
+let busy=false;
+
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),1900);}
+
+window.onload=function(){ google.script.run.withSuccessHandler(onData).withFailureHandler(e=>toast('خطأ: '+e.message)).getData(); };
+function onData(d){ DATA=d; render(); }
+
+function assetsOf(id){
+  return DATA.links.filter(l=>l.course_id===id).map(l=>({id:l.id,t:l.title,u:l.url,c:l.category||'other'}));
+}
+function totalAssets(){ return DATA.links.length; }
+
+function render(){
+  const q=(document.getElementById('q').value||'').trim().toLowerCase();
+  document.getElementById('who').innerHTML = DATA.user
+    ? `<div><b>${esc(DATA.user)}</b></div><div class="${DATA.canEdit?'badge-edit':'badge-view'}">${DATA.canEdit?'وضع التعديل':'عرض فقط'}</div>` : '';
+  document.getElementById('stats').innerHTML=`
+    <div class="stat"><span class="n" style="color:var(--accent2)">${DATA.courses.length}</span><span class="l">كورس</span></div>
+    <div class="stat"><span class="n" style="color:var(--blue)">${totalAssets()}</span><span class="l">ملف ولينك</span></div>
+    <div class="stat"><span class="n" style="color:var(--green)">${DATA.courses.filter(c=>c.status==='live').length}</span><span class="l">حملة نشطة</span></div>
+    <div class="stat"><span class="n" style="color:var(--yellow)">${DATA.global.length}</span><span class="l">مورد عام</span></div>`;
+  document.getElementById('glob').innerHTML=DATA.global.map(g=>`
+    <a href="${esc(g.url)}" target="_blank" rel="noopener">
+      <span class="ic" style="background:${esc(g.color)}22;color:${esc(g.color)}">${esc(g.icon)}</span>
+      <span><div>${esc(g.title)}</div><div class="sub">${esc(g.sub)}</div></span></a>`).join('');
+  let list=DATA.courses.slice();
+  if(q){
+    list=list.filter(c=>{
+      const hit=(c.name_ar||'').toLowerCase().includes(q)||(c.en||'').toLowerCase().includes(q);
+      const la=assetsOf(c.id).some(a=>a.t.toLowerCase().includes(q));
+      if(hit||la){ openSet.add(c.id); return true; } return false;
+    });
+  }
+  const grid=document.getElementById('grid');
+  if(!list.length){ grid.innerHTML=`<div class="loading">مفيش نتائج</div>`; return; }
+  grid.innerHTML=list.map(c=>courseHTML(c,q)).join('');
+}
+
+function courseHTML(c,q){
+  const [scls,slab]=STATUS[c.status]||STATUS.soon;
+  let assets=assetsOf(c.id);
+  if(q) assets=assets.filter(a=>a.t.toLowerCase().includes(q)|| (c.name_ar||'').toLowerCase().includes(q)||(c.en||'').toLowerCase().includes(q));
+  const grouped={}; assets.forEach(a=>{(grouped[a.c]=grouped[a.c]||[]).push(a);});
+  const groups=CAT_ORDER.filter(k=>grouped[k]).map(k=>{
+    const cat=CATS[k]||CATS.other;
+    return `<div class="grp"><div class="grp-h"><span class="dot" style="background:${cat.c}"></span>${cat.l}</div>
+      ${grouped[k].map(a=>`<div class="link">
+        <a href="${esc(a.u)}" target="_blank" rel="noopener" style="flex:1;display:flex;align-items:center;gap:9px;min-width:0"><span class="lt">${esc(a.t)}</span>${openSVG}</a>
+        ${DATA.canEdit?`<button class="del" title="حذف" onclick="delLink('${esc(a.id)}')">×</button>`:''}
+      </div>`).join('')}</div>`;
+  }).join('');
+  const land=c.landing?`<a class="land-btn" href="${esc(c.landing)}" target="_blank" rel="noopener">🌐 افتحي صفحة الهبوط</a>`:`<div class="land-none">صفحة الهبوط لسه مش جاهزة</div>`;
+  const addUI=DATA.canEdit?`<div class="add-row">
+      <select id="cat-${c.id}">${CAT_ORDER.map(k=>`<option value="${k}">${CATS[k].l}</option>`).join('')}</select>
+      <input class="ti" id="t-${c.id}" placeholder="اسم الملف">
+      <input class="ui" id="u-${c.id}" placeholder="اللينك (https://...)">
+      <button class="add-btn" onclick="addLink('${c.id}')">+ إضافة</button></div>`:'';
+  const open=openSet.has(c.id)?'open':'';
+  return `<div class="course ${open}">
+    <div class="c-head" onclick="toggle('${c.id}')">
+      <span class="c-stripe" style="background:${esc(c.color)}"></span>
+      <span class="c-icon" style="background:${esc(c.color)}22">${esc(c.icon)}</span>
+      <span class="c-meta"><span class="c-name">${esc(c.name_ar)} <span class="status ${scls}">${slab}</span></span><span class="c-en">${esc(c.en)}</span></span>
+      <span class="c-count">${assetsOf(c.id).length}</span>
+      <span class="c-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></span>
+    </div>
+    <div class="c-body">${land}${groups||'<div class="land-none">مفيش ملفات لسه</div>'}${addUI}</div>
+  </div>`;
+}
+
+function toggle(id){ if(openSet.has(id))openSet.delete(id); else openSet.add(id); render(); }
+
+function addLink(id){
+  if(busy) return;
+  const cat=document.getElementById('cat-'+id).value;
+  const t=document.getElementById('t-'+id).value.trim();
+  const u=document.getElementById('u-'+id).value.trim();
+  if(!t||!u){ toast('اكتبي اسم الملف واللينك'); return; }
+  busy=true; toast('بحفظ...');
+  google.script.run.withSuccessHandler(d=>{busy=false;DATA=d;openSet.add(id);render();toast('تمت الإضافة');})
+    .withFailureHandler(e=>{busy=false;toast(e.message);}).addLink(id,cat,t,u);
+}
+function delLink(linkId){
+  if(busy) return; if(!confirm('حذف اللينك؟')) return;
+  busy=true; toast('بحذف...');
+  google.script.run.withSuccessHandler(d=>{busy=false;DATA=d;render();toast('تم الحذف');})
+    .withFailureHandler(e=>{busy=false;toast(e.message);}).deleteLink(linkId);
+}
+</script>
+</body>
+</html>
